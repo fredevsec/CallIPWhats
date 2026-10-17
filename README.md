@@ -1,12 +1,6 @@
-# CallIPWhats — Captura do IP real via ligação do WhatsApp
+# CallIPWhats Captura do IP real via ligação do WhatsApp
 
-Prova de conceito **acadêmica** que demonstra como o IP público real de uma
-pessoa pode ser descoberto durante uma **ligação 1:1 do WhatsApp**.
-
-> ⚠️ **Uso exclusivo em laboratório e com consentimento.** Este projeto é
-> educacional (disciplina de segurança/redes). Capturar dados de terceiros sem
-> autorização é ilegal. Use apenas entre aparelhos/contas de teste da própria
-> equipe.
+<img width="1774" height="887" alt="zaap" src="https://github.com/user-attachments/assets/55df329b-2f0e-4ac6-8c75-234e6a6cb219" />
 
 ---
 
@@ -15,7 +9,7 @@ pessoa pode ser descoberto durante uma **ligação 1:1 do WhatsApp**.
 As **ligações individuais (1:1) do WhatsApp são P2P (peer-to-peer)**. Para reduzir
 latência, o áudio/vídeo trafega **diretamente entre os dois aparelhos**, em vez de
 passar por um servidor central. Consequência: durante a ligação, o seu aparelho
-"conversa" direto com o IP público do outro lado — e esse tráfego aparece na sua
+"conversa" direto com o IP público do outro lado e esse tráfego aparece na sua
 placa de rede.
 
 O script captura esse tráfego UDP com o **tshark** (o motor de linha de comando do
@@ -23,6 +17,7 @@ Wireshark), descarta:
 
 - IPs privados / da sua própria máquina (`192.168.x.x`, `10.x`, etc.);
 - IPs da **Meta / Facebook / WhatsApp** (servidores STUN/TURN, sinalização e relay);
+- Não utilize VPNs, Baixe o WhatsApp Desktop
 
 e isola o **IP P2P real** — aquele com um fluxo intenso e sustentado de pacotes UDP.
 
@@ -30,7 +25,7 @@ e isola o **IP P2P real** — aquele com um fluxo intenso e sustentado de pacote
 
 Se o WhatsApp **não** conseguir estabelecer o P2P (NAT muito restritivo, CGNAT,
 firewall), a chamada cai em um **servidor relay/TURN da própria Meta**. Nesse caso
-só aparece o IP da Meta e o IP real **não** é exposto — e o script vai informar
+só aparece o IP da Meta e o IP real **não** é exposto e o script vai informar
 isso. Em laboratório, com **você numa rede (PC) e a outra pessoa em outra rede
 (celular no 4G/5G ou outro Wi-Fi)**, o P2P quase sempre é estabelecido.
 
@@ -146,3 +141,11 @@ Junto vão os dados da captura:
 4. Sobra o IP público real do outro lado → geolocalizamos com ip-api.com.
 5. Mitigação: usar VPN, ou depender do relay (grupos, ou NAT restritivo) esconde
    o IP. Chamadas em **grupo** já passam por servidor e **não** expõem o IP P2P.
+
+   Prova de conceito **acadêmica** que demonstra como o IP público real de uma
+pessoa pode ser descoberto durante uma **ligação 1:1 do WhatsApp**.
+
+> ⚠️ **Uso exclusivo em laboratório e com consentimento.** Este projeto é
+> educacional (disciplina de segurança/redes). Capturar dados de terceiros sem
+> autorização é ilegal. Use apenas entre aparelhos/contas de teste da própria
+> equipe.
