@@ -1,0 +1,13 @@
+# CallIPWhats - dependencias
+#
+# Este projeto NAO precisa de nenhum pacote do pip.
+# Usa apenas a biblioteca padrao do Python 3.8+ (argparse, ipaddress,
+# json, socket, subprocess, threading, urllib, etc.).
+#
+# Dependencias EXTERNAS (nao-Python), instalar manualmente:
+#   - Wireshark (inclui o tshark.exe e o Npcap)  -> https://www.wireshark.org/download.html
+#   - Python 3.8+                                 -> https://www.python.org/downloads/
+#   - WhatsApp Desktop (logado)                   -> Microsoft Store
+#
+# Portanto, "pip install -r requirements.txt" nao instala nada.
+# Veja INSTALL.txt para o checklist completo.

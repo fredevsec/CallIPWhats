@@ -1,0 +1,96 @@
+====================================================================
+ CallIPWhats - CHECKLIST DE INSTALACAO PARA OUTRO COMPUTADOR
+====================================================================
+ Prova de conceito academica - USO EM LABORATORIO E COM CONSENTIMENTO.
+ Descobre o IP publico real de uma pessoa durante uma ligacao 1:1 do
+ WhatsApp (chamadas individuais sao P2P).
+====================================================================
+
+
+1) SOFTWARE A INSTALAR
+--------------------------------------------------------------------
+ [ ] Windows 10/11
+
+ [ ] Wireshark
+     https://www.wireshark.org/download.html
+     >> IMPORTANTE: durante a instalacao, MARQUE a opcao de instalar
+        o Npcap (e o que permite capturar pacotes).
+     >> Ja inclui o tshark.exe (motor de captura usado pelo script).
+
+ [ ] Python 3.8 ou superior
+     https://www.python.org/downloads/
+     >> MARQUE "Add Python to PATH" na instalacao.
+     >> NAO precisa de nenhum pacote do pip (so biblioteca padrao).
+
+ [ ] WhatsApp Desktop
+     Microsoft Store ou https://www.whatsapp.com/download
+     >> Precisa estar INSTALADO e VINCULADO a conta (QR code lido).
+
+
+2) ARQUIVOS DO PROJETO (copiar a pasta inteira)
+--------------------------------------------------------------------
+ Copie estes arquivos para o outro PC, todos NA MESMA PASTA
+ (ex.: C:\CallIPWhats\):
+
+ [ ] whatsapp_ip_capture.py   (script principal)
+ [ ] meta_ranges.py           (faixas de IP da Meta a descartar)
+ [ ] run.bat                  (atalho que roda como Administrador)
+ [ ] README.md                (instrucoes detalhadas)
+ [ ] INSTALL.txt              (este arquivo)
+ [ ] requirements.txt         (referencia de dependencias)
+
+ ATENCAO: whatsapp_ip_capture.py e meta_ranges.py TEM que ficar na
+ mesma pasta (um importa o outro).
+
+
+3) COMO EXECUTAR
+--------------------------------------------------------------------
+ 1. Abra o WhatsApp Desktop e confirme que esta logado.
+ 2. Duplo-clique em run.bat (ele pede Administrador sozinho).
+    Alternativa: abra o PowerShell/CMD COMO ADMINISTRADOR, va ate a
+    pasta e rode:
+        python whatsapp_ip_capture.py
+ 3. Escolha a interface de rede em uso (Wi-Fi ou Ethernet).
+ 4. Responda Y em "Capturar IP real agora?".
+ 5. Faca a ligacao de VOZ pelo WhatsApp e aguarde alguns segundos.
+ 6. O script devolve o JSON com IP, porta, horario e localizacao,
+    e salva um arquivo resultado_<ip>_<data>.json.
+
+ >> RODAR COMO ADMINISTRADOR E OBRIGATORIO (sem isso o tshark nao
+    consegue capturar pacotes).
+
+
+4) CONDICOES PARA FUNCIONAR (essencial!)
+--------------------------------------------------------------------
+ [ ] SEM VPN no PC que captura. Uma VPN forca a chamada a passar por
+     um relay da Meta e esconde o IP real da pessoa.
+ [ ] Ligacao INDIVIDUAL (1:1). Chamada em GRUPO passa por servidor e
+     NAO expoe o IP.
+ [ ] A pessoa alvo tambem SEM VPN, de preferencia em outra rede
+     (dados moveis 4G/5G ajudam o P2P a fechar).
+ [ ] Internet ativa nos dois lados.
+
+
+5) TESTE RAPIDO DO AMBIENTE (antes de apresentar)
+--------------------------------------------------------------------
+ Rode no terminal:
+
+     python --version
+        -> deve mostrar Python 3.x
+
+     "C:\Program Files\Wireshark\tshark.exe" -D
+        -> deve LISTAR as interfaces de rede.
+           Se listar, o Npcap esta instalado e funcionando.
+
+
+6) COMO SABER QUE PEGOU O IP CERTO
+--------------------------------------------------------------------
+ O veredito no final deve mostrar:
+     [VEREDITO] PROVAVEL PESSOA REAL: Brazil / <regiao> - <operadora>
+ com proxy=false e hosting=false.
+
+ Se aparecer proxy=true / hosting=true ou pais estranho (ex.: Chile,
+ ISP "Datacamp"/"Mullvad"), voce capturou uma VPN/servidor, NAO a
+ pessoa -> desligue a VPN e capture de novo.
+
+====================================================================
